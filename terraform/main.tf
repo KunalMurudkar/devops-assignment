@@ -14,7 +14,7 @@ resource "google_compute_firewall" "allow_ssh_http" {
     ports    = ["22", "80"]
   }
 
-  source_ranges = ["0.0.0.0/0"]
+  source_ranges = [var.allowed_ssh_cidr]
   direction     = "INGRESS"
 }
 
