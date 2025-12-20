@@ -31,3 +31,8 @@ variable "image_project" {
   type    = string
   default = "debian-cloud"
 }
+
+variable "allowed_ssh_cidr" {
+  type        = string
+  description = "CIDR block allowed to SSH into the VM (e.g., your public IP/32)"
+}
