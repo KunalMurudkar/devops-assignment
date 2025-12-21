@@ -40,7 +40,7 @@ resource "google_compute_instance" "vm" {
     apt-get update -y
     apt-get install -y docker.io
     systemctl start docker
-    docker run -d -p 80:3000 yourdockerhubusername/devops-assignment-app:latest || true
+    docker run -d -p 80:3000 kmm02/devops-assignment-app:latest
   SCRIPT
 
   tags = ["http-server", "ssh"]
