@@ -4,7 +4,7 @@ pipeline {
   environment {
     TF_DIR = 'terraform'
     TF_VAR_allowed_ssh_cidr = '203.0.113.0/32'
-    TF_VAR_project_id = '763035443312'
+    TF_VAR_project_id = 'devops-assignment-lendenclub'
   }
 
   stages {
