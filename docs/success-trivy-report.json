@@ -1,0 +1,23 @@
+{
+  "SchemaVersion": 2,
+  "ReportID": "019b45ea-1e13-71e5-899a-e83aab3025d2",
+  "CreatedAt": "2025-12-22T11:55:29.683128773Z",
+  "ArtifactName": "terraform",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 8,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "main.tf",
+      "Class": "config",
+      "Type": "terraform"
+    }
+  ]
+}

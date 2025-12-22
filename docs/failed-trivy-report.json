@@ -1,0 +1,116 @@
+{
+  "SchemaVersion": 2,
+  "ReportID": "019b45e3-dbb1-7ab6-91f5-65f2a4e65e6f",
+  "CreatedAt": "2025-12-22T11:48:39.473705273Z",
+  "ArtifactName": "terraform",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": ".",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 7,
+        "Failures": 0
+      }
+    },
+    {
+      "Target": "main.tf",
+      "Class": "config",
+      "Type": "terraform",
+      "MisconfSummary": {
+        "Successes": 0,
+        "Failures": 1
+      },
+      "Misconfigurations": [
+        {
+          "Type": "Terraform Security Check",
+          "ID": "AVD-GCP-0027",
+          "AVDID": "AVD-GCP-0027",
+          "Title": "A firewall rule should not allow unrestricted ingress from any IP address.",
+          "Description": "Opening up ports to allow connections from the public internet is generally to be avoided. You should restrict access to IP addresses or ranges that are explicitly required where possible.\n",
+          "Message": "Firewall rule allows unrestricted ingress from any IP address.",
+          "Namespace": "builtin.google.compute.google0027",
+          "Query": "data.builtin.google.compute.google0027.deny",
+          "Resolution": "Set a more restrictive cidr range",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/avd-gcp-0027",
+          "References": [
+            "https://cloud.google.com/vpc/docs/using-firewalls",
+            "https://avd.aquasec.com/misconfig/avd-gcp-0027"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Resource": "google_compute_firewall.allow_ssh_http",
+            "Provider": "Google",
+            "Service": "compute",
+            "StartLine": 17,
+            "EndLine": 17,
+            "Code": {
+              "Lines": [
+                {
+                  "Number": 8,
+                  "Content": "resource \"google_compute_firewall\" \"allow_ssh_http\" {",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"google_compute_firewall\"\u001b[0m \u001b[38;5;37m\"allow_ssh_http\"\u001b[0m {",
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 9,
+                  "Content": "",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": true,
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 17,
+                  "Content": "  source_ranges = [\"0.0.0.0/0\"]",
+                  "IsCause": true,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "  \u001b[38;5;245msource_ranges\u001b[0m = [\u001b[38;5;37m\"0.0.0.0/0\"\u001b[0m]",
+                  "FirstCause": true,
+                  "LastCause": true
+                },
+                {
+                  "Number": 18,
+                  "Content": "",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": true,
+                  "FirstCause": false,
+                  "LastCause": false
+                },
+                {
+                  "Number": 19,
+                  "Content": "}",
+                  "IsCause": false,
+                  "Annotation": "",
+                  "Truncated": false,
+                  "Highlighted": "\u001b[0m}",
+                  "FirstCause": false,
+                  "LastCause": false
+                }
+              ]
+            },
+            "Occurrences": [
+              {
+                "Resource": "google_compute_firewall.allow_ssh_http",
+                "Filename": "main.tf",
+                "Location": {
+                  "StartLine": 8,
+                  "EndLine": 19
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
