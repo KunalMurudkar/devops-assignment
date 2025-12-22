@@ -5,26 +5,13 @@ resource "google_compute_network" "vpc" {
 
 # INTENTIONAL VULNERABILITY:
 # SSH (22) is open to the entire internet (0.0.0.0/0)
-resource "google_compute_firewall" "allow_ssh" {
-  name    = "allow-ssh-restricted"
+resource "google_compute_firewall" "allow_ssh_http" {
+  name    = "allow-ssh-http"
   network = google_compute_network.vpc.self_link
 
   allow {
     protocol = "tcp"
-    ports    = ["22"]
-  }
-
-  source_ranges = ["49.36.42.30/32"] # your public IPv4
-  direction     = "INGRESS"
-}
-
-resource "google_compute_firewall" "allow_http" {
-  name    = "allow-http-public"
-  network = google_compute_network.vpc.self_link
-
-  allow {
-    protocol = "tcp"
-    ports    = ["80"]
+    ports    = ["22", "80"]
   }
 
   source_ranges = ["0.0.0.0/0"]
@@ -49,12 +36,12 @@ resource "google_compute_instance" "vm" {
   }
 
   metadata_startup_script = <<-SCRIPT
-    #!/bin/bash
-    apt-get update -y
-    apt-get install -y docker.io
-    systemctl start docker
-    docker run -d -p 80:80 kmm02/devops-assignment-app:latest
-  SCRIPT
+#!/bin/bash
+apt-get update -y
+apt-get install -y docker.io
+systemctl start docker
+docker run -d -p 80:80 kmm02/devops-assignment-app:latest
+SCRIPT
 
   tags = ["http-server", "ssh"]
 }
