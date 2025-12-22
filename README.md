@@ -52,31 +52,6 @@ The Jenkins pipeline acts as a security gate. Infrastructure deployment is block
 
 ---
 
-## Repository Structure
-
-devops-assignment/
-│
-├── Jenkinsfile
-├── docker-compose.yml
-├── README.md
-│
-├── app/
-│   ├── index.html
-│   ├── styles.css
-│   ├── script.js
-│   ├── Dockerfile
-│   └── README.md
-│
-├── terraform/
-│   ├── provider.tf
-│   ├── terraform.tfstate
-│   └── terraform.tfstate.backup
-│
-└── .gitignore
-
-
----
-
 ## Before and After Security Report
 
 ### Initial (Failing State)
@@ -86,8 +61,10 @@ devops-assignment/
 - Jenkins pipeline failed as expected
 
 ![Jenkins failing due to security vulnerability](screenshots/Jenkins-Fail.png)
+
 - Jenkins pipeline failure
-- Trivy vulnerability report
+
+[Trivy vulnerability report (JSON)](docs/failed-trivy-report.json)
 
 ---
 
@@ -96,6 +73,9 @@ devops-assignment/
 - SSH access restricted to a specific trusted CIDR range
 - Firewall follows least-privilege principles
 - Trivy scan passes successfully
+
+[Trivy vulnerability report (JSON)](docs/success-trivy-report.json)
+
 - Jenkins pipeline completes without errors
 
 ![Jenkins pipeline success](screenshots/Jenkins-Pass.png)
