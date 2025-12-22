@@ -58,13 +58,9 @@ The Jenkins pipeline acts as a security gate. Infrastructure deployment is block
 
 - Firewall rule allowed SSH (port 22) from `0.0.0.0/0`
 - Trivy detected a CRITICAL security vulnerability
+[Trivy vulnerability report - Failed build (JSON)](docs/failed-trivy-report.json)
 - Jenkins pipeline failed as expected
-
 ![Jenkins failing due to security vulnerability](screenshots/Jenkins-Fail.png)
-
-- Jenkins pipeline failure
-
-[Trivy vulnerability report (JSON)](docs/failed-trivy-report.json)
 
 ---
 
@@ -74,7 +70,7 @@ The Jenkins pipeline acts as a security gate. Infrastructure deployment is block
 - Firewall follows least-privilege principles
 - Trivy scan passes successfully
 
-[Trivy vulnerability report (JSON)](docs/success-trivy-report.json)
+[Trivy vulnerability report - Success build (JSON)](docs/success-trivy-report.json)
 
 - Jenkins pipeline completes without errors
 
