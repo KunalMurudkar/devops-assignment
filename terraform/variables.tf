@@ -27,3 +27,8 @@ variable "image_project" {
   type    = string
   default = "debian-cloud"
 }
+
+variable "project_id" {
+  description = "project ID"
+  type        = string
+}
