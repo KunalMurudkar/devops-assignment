@@ -5,16 +5,31 @@ resource "google_compute_network" "vpc" {
 
 # INTENTIONAL VULNERABILITY:
 # SSH (22) is open to the entire internet (0.0.0.0/0)
-resource "google_compute_firewall" "allow_ssh_http" {
-  name    = "allow-ssh-http"
+# Secure SSH restricted
+resource "google_compute_firewall" "allow_ssh" {
+  name    = "allow-ssh"
   network = google_compute_network.vpc.self_link
 
   allow {
     protocol = "tcp"
-    ports    = ["22", "80"]
+    ports    = ["22"]
   }
 
-  source_ranges = [var.allowed_ssh_cidr]
+  source_ranges = ["49.36.42.30/32"]
+  direction     = "INGRESS"
+}
+
+# Public HTTP allowed
+resource "google_compute_firewall" "allow_http" {
+  name    = "allow-http"
+  network = google_compute_network.vpc.self_link
+
+  allow {
+    protocol = "tcp"
+    ports    = ["80"]
+  }
+
+  source_ranges = ["0.0.0.0/0"]
   direction     = "INGRESS"
 }
 
