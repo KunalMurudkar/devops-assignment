@@ -14,7 +14,7 @@ resource "google_compute_firewall" "allow_ssh" {
     ports    = ["22"]
   }
 
-  source_ranges = ["49.36.40.12/32"] # your public IPv4
+  source_ranges = ["49.36.42.30/32"] # your public IPv4
   direction     = "INGRESS"
 }
 
