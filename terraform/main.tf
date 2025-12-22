@@ -4,7 +4,7 @@ resource "google_compute_network" "vpc" {
 }
 
 # INTENTIONAL VULNERABILITY:
-# SSH (port 22) is open to the entire internet (0.0.0.0/0)
+# SSH (22) is open to the entire internet (0.0.0.0/0)
 resource "google_compute_firewall" "allow_ssh_http" {
   name    = "allow-ssh-http"
   network = google_compute_network.vpc.self_link
@@ -14,10 +14,8 @@ resource "google_compute_firewall" "allow_ssh_http" {
     ports    = ["22", "80"]
   }
 
-  # INTENTIONAL MISCONFIGURATION (for Trivy to detect)
   source_ranges = ["0.0.0.0/0"]
-
-  direction = "INGRESS"
+  direction     = "INGRESS"
 }
 
 resource "google_compute_instance" "vm" {
@@ -34,7 +32,7 @@ resource "google_compute_instance" "vm" {
 
   network_interface {
     network = google_compute_network.vpc.id
-    access_config {} # Public IP (intentional exposure for demo)
+    access_config {} # Public IP (intentional exposure)
   }
 
   metadata_startup_script = <<-SCRIPT
@@ -42,7 +40,7 @@ resource "google_compute_instance" "vm" {
     apt-get update -y
     apt-get install -y docker.io
     systemctl start docker
-    docker run -d -p 80:80 kmm02/devops-assignment-app:latest
+    docker run -d -p 80:3000 yourdockerhubusername/devops-assignment-app:latest || true
   SCRIPT
 
   tags = ["http-server", "ssh"]
